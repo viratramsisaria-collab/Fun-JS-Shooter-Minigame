@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sci-Fi Retro Space Shooter RPG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-frame">
+        <!-- STAR DUST BACKGROUND COLLATERALS -->
+        <div id="starfield">
+            
+        </div>
+
+        <!-- HUD LAYER (VISIBLE DURING BATTLE) -->
+        <div id="hud" class="hidden">
+            <div id="hud-left">
+                <div class="hud-metric">SCORE: <span id="val-score" class="score-val">0</span></div>
+                <div class="hud-metric">
+                    HP: <span id="val-hp">100/100</span>
+                    <div class="hp-container"><div id="hp-bar"></div></div>
+                </div>
+            </div>
+            <div id="hud-right">
+                <div class="hud-metric">COINS: <span id="val-coins" class="coin-val">0</span></div>
+                <div class="hud-metric" style="color: #ff3355;">WAVE: <span id="val-wave">1</span></div>
+            </div>
+        </div>
+
+        <!-- PLAYABLE ENTITY -->
+        <div id="player" class="hidden"></div>
+
+        <!-- MAIN MENU & UPGRADE SHOP INTERFACE -->
+        <div id="menu-screen" class="screen">
+            <h1>Hangar Command</h1>
+            <p class="subtitle">Equip and upgrade your interceptor</p>
+            
+            <div class="wallet-display">💰 Coins Available: <span id="shop-coins">0</span></div>
+            
+            <div class="shop-container">
+                <!-- Upgrade Item: Max Health -->
+                <div class="shop-item">
+                    <div class="item-info">
+                        <div class="item-title">Reinforced Hull <span id="lvl-hull" class="item-level">(Lvl 1)</span></div>
+                        <div class="item-desc">Increases max durability structural HP</div>
+                    </div>
+                    <button id="btn-upgrade-hull" class="btn-shop-buy" onclick="buyUpgrade('hull')">50</button>
+                </div>
+                <!-- Upgrade Item: Attack Damage -->
+                <div class="shop-item">
+                    <div class="item-info">
+                        <div class="item-title">Plasma Cannons <span id="lvl-damage" class="item-level">(Lvl 1)</span></div>
+                        <div class="item-desc">Increases raw damage per shot</div>
+                    </div>
+                    <button id="btn-upgrade-damage" class="btn-shop-buy" onclick="buyUpgrade('damage')">60</button>
+                </div>
+                <!-- Upgrade Item: Fire Rate -->
+                <div class="shop-item">
+                    <div class="item-info">
+                        <div class="item-title">Hyper Charger <span id="lvl-speed" class="item-level">(Lvl 1)</span></div>
+                        <div class="item-desc">Reduces minimum reload cool-down time</div>
+                    </div>
+                    <button id="btn-upgrade-speed" class="btn-shop-buy" onclick="buyUpgrade('speed')">75</button>
+                </div>
+            </div>
+
+            <button class="btn-large" onclick="launchBattle()">Launch Battle</button>
+        </div>
+
+        <!-- POST-GAME OVER SCREEN -->
+        <div id="gameover-screen" class="screen hidden">
+            <h1 style="color: #ff3355; text-shadow: 0 0 10px rgba(255,51,85,0.5);">Mission Failed</h1>
+            <p class="subtitle">Your ship was critically compromised</p>
+            
+            <div class="wallet-display" style="margin-bottom: 5px;">💰 Salvaged Coins: +<span id="go-coins">0</span></div>
+            <p class="subtitle" style="margin-bottom: 25px;">Total Waves Cleared: <span id="go-waves" style="color:#fff; font-weight:bold;">0</span></p>
+
+            <button class="btn-large" onclick="returnToHangar()">Return to Hangar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

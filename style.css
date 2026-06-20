@@ -1,0 +1,241 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+body {
+    background-color: #05050a;
+    color: #fff;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+/* MAIN GAME CONTAINER */
+#game-frame {
+    position: relative;
+    width: 450px;
+    height: 650px;
+    background: #020208;
+    border: 4px solid #1a1a3a;
+    box-shadow: 0 0 30px rgba(0, 255, 200, 0.2);
+    overflow: hidden;
+    border-radius: 12px;
+}
+/* STARFIELD BACKGROUND ANIMATION */
+.star {
+    position: absolute;
+    background-color: #fff;
+    width: 2px;
+    height: 2px;
+    opacity: 0.5;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    from { transform: translateY(-20px); }
+    to { transform: translateY(670px); }
+}
+/* INTERFACES / SCREENS */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    z-index: 20;
+    background: rgba(4, 4, 12, 0.95);
+    transition: opacity 0.3s ease;
+}
+.hidden {
+    display: none !important;
+    opacity: 0;
+    pointer-events: none;
+}
+/* MENU & SHOP UI COMPONENTS */
+h1 {
+    font-size: 28px;
+    color: #00ffcc;
+    text-shadow: 0 0 10px rgba(0,255,220,0.5);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.subtitle {
+    font-size: 14px;
+    color: #8a8ab0;
+    margin-bottom: 25px;
+}
+.wallet-display {
+    font-size: 18px;
+    color: #ffcc00;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-shadow: 0 0 5px rgba(255,204,0,0.3);
+}
+.shop-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+.shop-item {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid #222244;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+.item-info {
+    text-align: left;
+}
+.item-title {
+    font-weight: bold;
+    font-size: 15px;
+    color: #fff;
+}
+.item-desc {
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 2px;
+}
+.item-level {
+    color: #00ffcc;
+    font-size: 12px;
+}
+/* BUTTONS */
+button {
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #00ffcc 0%, #00b3ff 100%);
+    border: none;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 255, 200, 0.3);
+}
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 255, 200, 0.5);
+}
+button:active:not(:disabled) {
+    transform: translateY(0);
+}
+button:disabled {
+    background: #222233;
+    color: #555566;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+.btn-large {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+.btn-shop-buy {
+    min-width: 90px;
+}
+/* GAMEPLAY LAYER UI */
+#hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    z-index: 10;
+    pointer-events: none;
+}
+.hud-metric {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 1px solid #111122;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+#hud-left { display: flex; flex-direction: column; gap: 6px; }
+#hud-right { display: flex; flex-direction: column; gap: 6px; text-align: right; }
+.score-val { color: #fff; }
+.coin-val { color: #ffcc00; }
+.hp-container {
+    width: 100px;
+    height: 8px;
+    background: #331111;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+#hp-bar {
+    width: 100%;
+    height: 100%;
+    background: #ff3355;
+    transition: width 0.1s linear;
+}
+/* GAMEPLAY ENTITIES */
+#player {
+    position: absolute;
+    bottom: 40px;
+    left: 205px;
+    width: 40px;
+    height: 40px;
+    background: #00ffcc;
+    clip-path: polygon(50% 0%, 15% 70%, 0% 100%, 50% 80%, 100% 100%, 85% 70%);
+    box-shadow: 0 0 15px #00ffcc;
+    z-index: 5;
+}
+.laser {
+    position: absolute;
+    width: 4px;
+    height: 16px;
+    background: #00b3ff;
+    box-shadow: 0 0 8px #00b3ff;
+    border-radius: 2px;
+    z-index: 4;
+}
+.enemy {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    z-index: 4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* CSS Shape variants for enemies */
+.enemy-scout {
+    background: #ff3355;
+    clip-path: polygon(50% 100%, 0% 0%, 100% 0%);
+}
+.enemy-fighter {
+    background: #ffcc00;
+    clip-path: polygon(50% 100%, 100% 30%, 70% 0%, 30% 0%, 0% 30%);
+}
+/* EXPLOSION PARTICLE EFFECT */
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 3;
+}
